@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PEA AI-Driven Smart Capacitor & Harmonic Analyzer</title>
+    <title>PEA สุพรรณบุรี - AI-Driven Smart Capacitor & Harmonic Analyzer</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -19,10 +19,11 @@
         <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-gray-800 pb-6 mb-8 gap-4">
             <div>
                 <div class="flex items-center gap-3 mb-2">
-                    <span class="px-3 py-1 rounded bg-amber-500 text-xs font-bold text-black uppercase tracking-wider animate-pulse">AI Harmonic Integration</span>
+                    <span class="px-3 py-1 rounded bg-purple-600 text-xs font-bold text-white uppercase tracking-wider animate-pulse">PEA สุพรรณบุรี</span>
+                    <span class="px-3 py-1 rounded bg-amber-500 text-xs font-bold text-black uppercase tracking-wider">AI Harmonic Integration</span>
                     <span class="text-sm text-gray-400">PEA Smart Commercial Tool</span>
                 </div>
-                <h1 class="text-3xl font-extrabold text-white tracking-tight">ระบบ AI วิเคราะห์การลงทุน Capacitor และประเมินความเสี่ยงฮาร์มอนิก</h1>
+                <h1 class="text-3xl font-extrabold text-white tracking-tight">ระบบ AI วิเคราะห์การลงทุน Capacitor และประเมินความเสี่ยงฮาร์มอนิก — PEA สุพรรณบุรี</h1>
             </div>
             <div class="flex gap-3">
                 <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-sm font-semibold transition-all border border-gray-700 flex items-center gap-2">
@@ -37,21 +38,39 @@
             <!-- Inputs Area -->
             <div class="lg:col-span-2 space-y-6">
                 
-                <!-- Section 1: Basic Config -->
+                <!-- Section 1: Basic Config & Transformer Selection -->
                 <div class="bg-gray-900/40 p-6 rounded-2xl border border-gray-800/80 backdrop-blur-md">
                     <h2 class="text-lg font-bold mb-4 flex items-center text-purple-400 gap-2">
-                        <span>🏢</span> 1. ข้อมูลอัตราค่าไฟฟ้า
+                        <span>🏢</span> 1. ข้อมูลอัตราค่าไฟฟ้าและขนาดหม้อแปลง
                     </h2>
-                    <div>
-                        <label class="text-xs text-gray-400 block mb-1.5 font-medium">ประเภทอัตราค่าไฟฟ้า (PEA Tariff)</label>
-                        <select id="tariffType" onchange="calculateAll()" class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
-                            <option value="3" selected>ประเภท 3: กิจการขนาดกลาง (Medium Business - โรงงานทั่วไป)</option>
-                            <option value="4">ประเภท 4: กิจการขนาดใหญ่ (Large Business)</option>
-                        </select>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1.5 font-medium">ประเภทอัตราค่าไฟฟ้า (PEA Tariff)</label>
+                            <select id="tariffType" onchange="calculateAll()" class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+                                <option value="3" selected>ประเภท 3: กิจการขนาดกลาง (Medium Business)</option>
+                                <option value="4">ประเภท 4: กิจการขนาดใหญ่ (Large Business)</option>
+                                <option value="5">ประเภท 5: กิจการเฉพาะอย่าง (Specific Business)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1.5 font-medium">ขนาดพิกัดหม้อแปลงไฟฟ้า (Transformer Size)</label>
+                            <select id="txSize" onchange="calculateAll()" class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+                                <option value="160">160 kVA</option>
+                                <option value="250">250 kVA</option>
+                                <option value="315">315 kVA</option>
+                                <option value="500" selected>500 kVA</option>
+                                <option value="800">800 kVA</option>
+                                <option value="1000">1000 kVA</option>
+                                <option value="1250">1250 kVA</option>
+                                <option value="1600">1600 kVA</option>
+                                <option value="2000">2000 kVA</option>
+                                <option value="2500">2500 kVA</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Section 2: Electrical Sliders (Sized for General Factory) -->
+                <!-- Section 2: Electrical Sliders -->
                 <div class="bg-gray-900/40 p-6 rounded-2xl border border-gray-800/80 backdrop-blur-md space-y-6">
                     <h2 class="text-lg font-bold flex items-center text-purple-400 gap-2">
                         <span>📊</span> 2. พารามิเตอร์ระบบไฟฟ้าจากบิลค่าไฟ (สเกลโรงงานทั่วไป)
@@ -78,14 +97,14 @@
                             <div class="flex justify-between text-[10px] text-gray-500 mt-1"><span>0.55</span><span>0.84</span></div>
                         </div>
 
-                        <!-- Slider 3: kW Peak (Scaled Down for General Factory) -->
+                        <!-- Slider 3: kW Peak -->
                         <div>
                             <div class="flex justify-between mb-2">
                                 <span class="text-sm text-gray-300">ความต้องการกำลังไฟฟ้าสูงสุด (kW Peak)</span>
                                 <span class="font-bold text-blue-400 text-base"><span id="lblkW">350</span> kW</span>
                             </div>
-                            <input type="range" id="inpkW" min="50" max="1000" step="25" value="350" oninput="calculateAll()" class="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-purple-600">
-                            <div class="flex justify-between text-[10px] text-gray-500 mt-1"><span>50 kW (SME)</span><span>1,000 kW (โรงงานทั่วไป)</span></div>
+                            <input type="range" id="inpkW" min="50" max="2000" step="25" value="350" oninput="calculateAll()" class="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-purple-600">
+                            <div class="flex justify-between text-[10px] text-gray-500 mt-1"><span>50 kW</span><span>2,000 kW</span></div>
                         </div>
 
                         <!-- Slider 4: Target PF -->
@@ -100,7 +119,7 @@
                     </div>
                 </div>
 
-                <!-- Section 3: THD Harmonic Input (The Upsell Trigger) -->
+                <!-- Section 3: THD Harmonic Input -->
                 <div class="bg-gray-900/40 p-6 rounded-2xl border border-purple-900/30 bg-gradient-to-r from-gray-900/40 to-purple-950/10">
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-2">
                         <h2 class="text-lg font-bold flex items-center text-amber-400 gap-2">
@@ -116,7 +135,7 @@
                                 <span class="font-black text-lg text-white"><span id="lblTHDi">8</span> %</span>
                             </div>
                             <input type="range" id="inpTHDi" min="3" max="50" step="1" value="8" oninput="calculateAll()" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-amber-500">
-                            <div class="flex justify-between text-[10px] text-gray-500 mt-1"><span>< 10% (โหลดทั่วไป)</span><span>20% (เริ่มอันตราย)</span><span>> 30% (โรงงานเหล็ก/พลาสติกหนาแน่น)</span></div>
+                            <div class="flex justify-between text-[10px] text-gray-500 mt-1"><span>&lt; 10% (โหลดทั่วไป)</span><span>20% (เริ่มอันตราย)</span><span>&gt; 30% (โรงงานเหล็ก/พลาสติกหนาแน่น)</span></div>
                         </div>
 
                         <!-- Dynamic AI Upsell Notice -->
@@ -145,6 +164,7 @@
                         <div class="flex justify-between"><span>การทำงาน:</span><span id="resSteps" class="font-semibold text-white">3 Steps</span></div>
                         <div class="flex justify-between"><span>ชุดป้องกันฮาร์มอนิก:</span><span id="resReactor" class="font-bold text-emerald-400">ไม่มี (รุ่นมาตรฐาน)</span></div>
                         <div class="flex justify-between"><span>พิกัดกระแสระบบ:</span><span id="resAmps" class="font-semibold text-white">180 A</span></div>
+                        <div class="flex justify-between"><span>สัดส่วนต่อขนาดหม้อแปลง:</span><span id="resTxRatio" class="font-semibold text-amber-300">25.0%</span></div>
                     </div>
                 </div>
 
@@ -181,7 +201,7 @@
         <!-- 5-Year Cash Flow Projection Table -->
         <div class="mt-8 bg-gray-900/30 p-6 rounded-2xl border border-gray-800/60">
             <h2 class="text-base font-bold mb-4 text-gray-300 flex items-center gap-2">
-                <span>📈</span> ตารางประมาณการกระแสเงินสดสะสม 5 ปี หลังติดตั้งระบบ
+                <span>📈</span> ตารางประมาณการกระแสเงินสดสะสม 5 ปี หลังติดตั้งระบบ (PEA สุพรรณบุรี แพลตฟอร์ม)
             </h2>
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm text-gray-400">
@@ -231,6 +251,16 @@
             const kWPeak = parseFloat(document.getElementById('inpkW').value);
             const pfTarget = parseFloat(document.getElementById('inpTargetPF').value) / 100;
             const thdi = parseInt(document.getElementById('inpTHDi').value);
+            const tariff = document.getElementById('tariffType').value;
+            const txSize = parseFloat(document.getElementById('txSize').value);
+
+            // ปรับแต่งขอบเขตของสไลเดอร์ kW Peak ไม่ให้เกินพิกัดสูงสุดของหม้อแปลงที่เลือกเพื่อความสมจริง
+            const maxKwAllowed = txSize * 0.95; 
+            if (kWPeak > maxKwAllowed) {
+                document.getElementById('inpkW').value = Math.floor(maxKwAllowed);
+                calculateAll();
+                return;
+            }
 
             // 2. Update Slider UI Labels
             document.getElementById('lblFine').innerText = monthlyFine.toLocaleString();
@@ -246,42 +276,65 @@
             
             // ซอยสเต็ปมาตรฐานอุตสาหกรรมทีละ 25 kVAR
             let capSize = Math.round(rawQc / 25) * 25;
-            capSize = Math.max(25, Math.min(capSize, 1000)); // คุมขอบเขตตามสเกลโรงงานทั่วไป
+            capSize = Math.max(25, Math.min(capSize, 1500)); 
+
+            // ตรวจสอบ Safety Factor: ขนาด Cap bank รวม ไม่ควรเกิน 60% ของขนาดหม้อแปลง (ป้องกันภาวะ Over-correction ช่วง Low load)
+            const maxSafeCapSize = txSize * 0.6;
+            if (capSize > maxSafeCapSize) {
+                capSize = Math.round(maxSafeCapSize / 25) * 25;
+                capSize = Math.max(25, capSize);
+            }
+
             document.getElementById('resCapSize').innerText = capSize.toLocaleString();
+
+            // คำนวณอัตราส่วน Cap Size ต่อขนาดหม้อแปลง
+            const txRatio = (capSize / txSize) * 100;
+            document.getElementById('resTxRatio').innerText = txRatio.toFixed(1) + "%";
 
             let currentAmps = Math.round(capSize * 1.44);
             document.getElementById('resAmps').innerText = currentAmps + " A";
 
-            // 4. Harmonic & AI Upsell Trigger Logic
-            let costPerKVar = 1000; // ราคากลางรุ่นมาตรฐานต่อ kVAR
+            // 4. Harmonic & AI Upsell Trigger Logic (รวมปัจจัยจากขนาดหม้อแปลง)
+            // ยิ่งขนาด Capacitor ใหญ่ใกล้พิกัดหม้อแปลง ยิ่งเสี่ยงเกิด Resonance สูงขึ้น
+            let costPerKVar = 1000; 
             let reactorText = "ไม่มี (รุ่นมาตรฐานทั่วไป)";
             let badgeCell = document.getElementById('harmonicStatusBadge');
             let noticeCell = document.getElementById('aiUpsellNotice');
             let paybackBox = document.getElementById('paybackBox');
 
-            if (thdi < 10) {
+            if (thdi < 10 && txRatio < 30) {
                 // ระดับปกติ ปลอดภัย
                 badgeCell.innerText = "ระดับปกติ (Safe)";
                 badgeCell.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
-                noticeCell.innerHTML = "💡 <b>AI ตรวจวิเคราะห์:</b> ระบบไฟฟ้าของโรงงานท่านมีฮาร์มอนิกต่ำ อยู่ในเกณฑ์ปลอดภัย สามารถเลือกใช้ชุด Capacitor ตัวเก็บประจุรุ่นมาตรฐานทั่วไปได้ ช่วยให้งบลงทุนต่ำและคืนทุนไวที่สุด";
+                noticeCell.innerHTML = `💡 <b>AI ตรวจวิเคราะห์ [PEA สุพรรณบุรี]:</b> โหลดฮาร์มอนิกต่ำ (${thdi}%) และสัดส่วนพิกัดตัวเก็บประจุต่อหม้อแปลงอยู่ในเกณฑ์ปลอดภัย (${txRatio.toFixed(1)}%) สามารถเลือกใช้ชุด Capacitor รุ่นมาตรฐานทั่วไปได้ ช่วยให้ประหยัดต้นทุนและคืนทุนไวที่สุด`;
                 reactorText = "ไม่มี (รุ่นมาตรฐาน)";
                 paybackBox.className = "bg-emerald-950/20 border border-emerald-500/20 rounded-xl p-4 text-center transition-all";
             } 
-            else if (thdi >= 10 && thdi <= 20) {
-                // ระดับเริ่มอันตราย บังคับอัพเซลล์ Detuned Reactor 7%
-                costPerKVar = 1450; // ราคาบวกค่าขดลวดดักฮาร์มอนิกส์
+            else if ((thdi >= 10 && thdi <= 20) || (txRatio >= 30 && txRatio < 45)) {
+                // ระดับเริ่มอันตราย หรืออัตราส่วน Cap ต่อหม้อแปลงสูง เสี่ยงต่อการเกิดเรโซแนนซ์แบบขนาน
+                costPerKVar = 1450; 
                 badgeCell.innerText = "ระดับปานกลาง (Warning)";
                 badgeCell.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20";
-                noticeCell.innerHTML = "🚨 <b class='text-amber-400'>AI ตรวจพบความเสี่ยง:</b> เนื่องจากโรงงานมีค่า THDi อยู่ที่ 10-20% กฟภ. <u>จำเป็นต้องติดตั้งพ่วงชุดขดลวดดักฮาร์มอนิก (Detuned Reactor 7%)</u> เพื่อลดความร้อนสะสมและดักกระแสความถี่สูง ไม่เช่นนั้นโครงสร้างตัวเก็บประจุจะเสื่อมสภาพเร็วและเสี่ยงฟิวส์ขาดบ่อย";
+                
+                let reasonText = thdi >= 10 
+                    ? `มีค่า THDi อยู่ที่ ${thdi}%` 
+                    : `ขนาดตัวเก็บประจุมีสัดส่วนสูงถึง ${txRatio.toFixed(1)}% ของหม้อแปลง ${txSize} kVA ซึ่งเสี่ยงต่อการเกิด Parallel Resonance`;
+                
+                noticeCell.innerHTML = `🚨 <b>AI ตรวจพบความเสี่ยง [PEA สุพรรณบุรี]:</b> เนื่องจากระบบ ${reasonText} วิศวกรแนะนำว่า<u>จำเป็นต้องติดตั้งพ่วงชุดขดลวดดักฮาร์มอนิก (Detuned Reactor 7%)</u> เพื่อป้องกันแรงดันกระชากและลดความร้อนสะสมในขดลวด`;
                 reactorText = "ต้องใช้ Detuned Reactor 7% (ป้องกันฮาร์มอนิก)";
                 paybackBox.className = "bg-amber-950/10 border border-amber-500/20 rounded-xl p-4 text-center transition-all";
             } 
             else {
-                // ระดับวิกฤต บังคับอัพเซลล์ Detuned Reactor 14% ราคาแพงสุด
+                // ระดับวิกฤต หรืออัตราส่วน Cap สูงมากเมื่อเทียบกับขนาดหม้อแปลง
                 costPerKVar = 1950;
                 badgeCell.innerText = "ระดับวิกฤต (Danger!!)";
                 badgeCell.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 animate-pulse";
-                noticeCell.innerHTML = "❌ <b class='text-rose-400'>AI แจ้งเตือนอันตรายรุนแรง:</b> ค่า THDi สูงเกิน 20% ถือเป็นเขตวิกฤตทางวิศวกรรม <u>ห้ามติดตั้ง Capacitor ตัวเปล่าเด็ดขาด!</u> เพราะจะเกิดสภาวะกระแสขยายตัวขนาน (Parallel Resonance) ทำให้ตู้ระเบิดได้ กฟภ. บังคับสเปกสูงสุดคือ <b>Detuned Reactor 14% (Heavy-Duty)</b> เท่านั้นเพื่อความปลอดภัยของโรงงานท่าน";
+                
+                let dangerText = thdi > 20 
+                    ? `ค่า THDi สูงวิกฤต (${thdi}%)` 
+                    : `พิกัดตัวเก็บประจุสูงถึง ${txRatio.toFixed(1)}% ของขนาดหม้อแปลง ซึ่งเกินเกณฑ์มาตรฐานความปลอดภัยอันตรายสูงสุด`;
+
+                noticeCell.innerHTML = `❌ <b>AI แจ้งเตือนอันตรายรุนแรง [PEA สุพรรณบุรี]:</b> เนื่องจาก ${dangerText} <u>ห้ามติดตั้ง Capacitor ตัวเปล่าเด็ดขาด!</u> เพราะจะกระตุ้นการขยายกระแสฮาร์มอนิกเป็นวงกว้าง มาตรฐานบังคับใช้สเปกสูงสุดคือ <b>Detuned Reactor 14% (Heavy-Duty)</b> เท่านั้นเพื่อความปลอดภัยของระบบไฟฟ้า`;
                 reactorText = "บังคับใช้ Detuned Reactor 14% (รุ่นทนทานพิเศษ)";
                 paybackBox.className = "bg-rose-950/10 border border-rose-500/20 rounded-xl p-4 text-center transition-all";
             }
@@ -293,11 +346,11 @@
             let gridCapReturned = (kWPeak / pfOriginal) - (kWPeak / pfTarget);
             document.getElementById('resGridCap').innerText = `+ ${Math.round(gridCapReturned)} kVA`;
             
-            let lossSavingMonthly = monthlyFine * 0.08; // ค่าประมาณหน่วยสูญเสียความร้อนที่ลดได้
+            let lossSavingMonthly = monthlyFine * 0.08; 
             document.getElementById('resLossSaving').innerText = `~${Math.round(lossSavingMonthly).toLocaleString()} บ./เดือน`;
 
             // 6. Financial Calculations
-            let investment = (capSize * costPerKVar) + 50000; // ค่าประกอบตู้ + ค่าแรงช่าง กฟภ.
+            let investment = (capSize * costPerKVar) + 50000; 
             let annualSaving = (monthlyFine * 12) + (lossSavingMonthly * 12);
 
             document.getElementById('resInvestment').innerText = Math.round(investment).toLocaleString();
@@ -325,7 +378,7 @@
             }
         }
 
-        // รันครั้งแรกตอนเปิดหน้าเว็บทันที
+        // รันครั้งแรกเมื่อโหลดหน้าเว็บ
         calculateAll();
     </script>
 </body>
